@@ -118,7 +118,7 @@ python3 theiler_fnn_pca.py
 # (RR 3.5% -> ~0.3%, DIV 0.004 -> 0.056, L_max 276 -> 18),
 # then the tipping demo: BIFURCATION_TRIP fires at frame 1650,
 # inside the critical-slowing-down zone (1600-2000), before the
-# Roessler-chaos phase at 2000. See "Verification notes" item 4.
+# Roessler-chaos phase at 2000. See "Verification notes" item 3.
 python3 twrqa_bifurcation.py
 python3 -c "import twrqa_bifurcation; twrqa_bifurcation.demo_twrqa_transition()"
 
@@ -144,7 +144,7 @@ collection content, no data, and no credentials.
 
 ## Verification notes (re-running the extracted code)
 
-All eight modules pass `python3 -m py_compile` and their demos were
+All eleven modules pass `python3 -m py_compile` and their demos were
 executed. Two things in the source did **not** reproduce, and are
 recorded here rather than papered over:
 
@@ -168,7 +168,7 @@ recorded here rather than papered over:
    (33.3% each). Re-running gives Passive −8.86, Jamming −2.53,
    Deception −3.30, so the best action is still Jamming, but the
    printed percentages in the source are inconsistent with its code.
-4. **Phase-space pipeline demos (new modules).** The Lorenz-63 FNN
+3. **Phase-space pipeline demos (new modules).** The Lorenz-63 FNN
    bench runs clean: FNN 8.32% at m=1, 0.00% at m>=2 — expected,
    since the input is the full 3-channel Lorenz state, not a scalar
    series. The twRQA transition demo shows a clear regime signature
@@ -188,7 +188,7 @@ recorded here rather than papered over:
    (pyzmq/msgpack not installed in this environment); py_compile
    only.
 
-3. **Sliding-window RQA demo.** The CSD alarm fires (CSD index
+4. **Sliding-window RQA demo.** The CSD alarm fires (CSD index
    3.57), but at t ≈ 390 s — after the collapse — not in the
    source's claimed t ∈ [180, 240] s window, and it is driven by a
    DET collapse (18.4% vs. 59.8% baseline) while TT/LAM sit below
@@ -218,7 +218,7 @@ recorded here rather than papered over:
   non-convergence failure on re-run. Fixed to
   `<array>.dtype.itemsize` at the three sites (marked NOTE in
   `twrqa_bifurcation.py` and `zmq_streaming_worker.py`); after the
-  fix the demos produce sane, stable numbers (see item 4 above).
+  fix the demos produce sane, stable numbers (see item 3 above).
   The library classes in `theiler_fnn_pca.py` take their stride
   from 1-D arrays and were already correct.
 - **Missing imports (new module).** The `twrqa_bifurcation.py`
